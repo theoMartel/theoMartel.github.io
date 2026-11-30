@@ -42,11 +42,17 @@ class Ball {
   bounce(otherBall) {
     let radiSum = this.radius + otherBall.radius;
     let distanceApart = dist(this.x,this.y,otherBall.x,otherBall.y);
+
     if (radiSum >= distanceApart) {
-      this.dx = -this.dx;
-      this.dy = -this.dy;
-      otherBall.dx = -otherBall.dx;
-      otherBall.dy = -otherBall.dy;
+
+      let tempX = this.dx;
+      let tempY = this.dy;
+
+      this.dx = otherBall.dx;
+      this.dy = otherBall.dy;
+
+      otherBall.dx = tempX;
+      otherBall.dy = tempY;
     }
   }
 }
@@ -65,7 +71,10 @@ function draw() {
   for (let ball of ballArray) {
     ball.move();
     for (let otherBall of ballArray) {
-      ball.bounce(otherBall); 
+      if (ball !== otherBall) {
+        ball.bounce(otherBall); 
+
+      }
     }
     ball.display();
   }
