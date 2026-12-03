@@ -21,6 +21,7 @@
 - [Walker](walker)
 - [FireWorks](fireworks)
 - [ball OOP](ball)
+- [Connected Nodes](nodes)
 
 ## Projects
 - [Interactive Scene](scene)
